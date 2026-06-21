@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>世界杯 · 信息导航页面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f2f9fb;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #12343b;
+            padding: 24px 16px 48px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .page-wrap {
+            max-width: 1120px;
+            width: 100%;
+        }
+        /* hero 模块 */
+        .hero {
+            background: linear-gradient(145deg, #e2f0f2 0%, #cde4e8 100%);
+            border-radius: 32px;
+            padding: 40px 32px;
+            margin-top: 8px;
+            margin-bottom: 40px;
+            box-shadow: 0 6px 14px rgba(22, 66, 74, 0.06);
+            border: 1px solid rgba(72, 149, 157, 0.15);
+        }
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            color: #074b57;
+            margin-bottom: 6px;
+        }
+        .hero .sub {
+            font-size: 1.1rem;
+            color: #2c6d79;
+            font-weight: 400;
+            border-left: 4px solid #48959d;
+            padding-left: 16px;
+            margin-top: 12px;
+        }
+        .hero p {
+            margin-top: 24px;
+            color: #1d4f59;
+            max-width: 680px;
+            font-size: 1.05rem;
+        }
+        .hero .tagline {
+            display: inline-block;
+            background: #ffffffb3;
+            backdrop-filter: blur(2px);
+            border-radius: 40px;
+            padding: 6px 18px;
+            font-size: 0.85rem;
+            color: #0b4a56;
+            border: 1px solid #8dc2c9;
+            margin-top: 28px;
+        }
+        /* 卡片网格 */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin: 48px 0 40px;
+        }
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 28px 22px 30px;
+            box-shadow: 0 4px 12px rgba(0, 40, 45, 0.04);
+            transition: all 0.2s ease;
+            border: 1px solid #d7e9ec;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(20, 80, 88, 0.08);
+            border-color: #8dc8d2;
+        }
+        .card-icon {
+            font-size: 1.9rem;
+            margin-bottom: 10px;
+            color: #2a7f8a;
+        }
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #074b57;
+            margin-bottom: 12px;
+            letter-spacing: -0.2px;
+        }
+        .card p, .card li {
+            font-size: 0.95rem;
+            color: #1b515b;
+            line-height: 1.7;
+        }
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 6px;
+        }
+        .card ul li::before {
+            content: "·";
+            color: #48959d;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        /* 场景说明区 */
+        .scenario-wrap {
+            background: #e5f3f5;
+            border-radius: 28px;
+            padding: 32px 28px;
+            margin: 32px 0 40px;
+            border: 1px solid #b7d9de;
+        }
+        .scenario-wrap h2 {
+            font-size: 1.6rem;
+            font-weight: 450;
+            color: #074b57;
+            margin-bottom: 20px;
+        }
+        .scenario-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px 32px;
+        }
+        .scenario-item {
+            flex: 1 1 200px;
+            background: #f9fdfe;
+            padding: 18px 16px;
+            border-radius: 20px;
+            border-left: 5px solid #48959d;
+            font-size: 0.95rem;
+            color: #1b4f58;
+        }
+        .scenario-item strong {
+            color: #063b45;
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        /* FAQ摘要 */
+        .faq-mini {
+            background: white;
+            border-radius: 28px;
+            padding: 28px 24px 18px;
+            margin: 36px 0 44px;
+            border: 1px solid #c7dfe2;
+        }
+        .faq-mini h2 {
+            font-size: 1.4rem;
+            font-weight: 450;
+            color: #074b57;
+            margin-bottom: 18px;
+        }
+        .faq-item {
+            padding: 14px 0;
+            border-bottom: 1px dashed #cde3e6;
+        }
+        .faq-item:last-child {
+            border: none;
+        }
+        .faq-q {
+            font-weight: 600;
+            color: #135a66;
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+        .faq-q::before {
+            content: "▹";
+            color: #48959d;
+            font-size: 1rem;
+        }
+        .faq-a {
+            color: #1c545f;
+            margin-top: 6px;
+            padding-left: 22px;
+            font-size: 0.95rem;
+        }
+        /* 链接嵌入卡片  */
+        .link-card {
+            background: #daeef2;
+            border-radius: 24px;
+            padding: 20px 24px;
+            display: inline-block;
+            align-self: flex-start;
+            margin: 8px 0 4px;
+        }
+        .link-card a {
+            color: #043d48;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 2px solid #48959d;
+            padding-bottom: 2px;
+            transition: 0.15s;
+        }
+        .link-card a:hover {
+            background: #48959d20;
+            border-bottom-width: 3px;
+        }
+        .notice {
+            background: #fff8e7;
+            border-radius: 20px;
+            padding: 18px 22px;
+            font-size: 0.9rem;
+            color: #3e5d5f;
+            margin-top: 20px;
+            border: 1px solid #d3c9a8;
+        }
+        .notice span {
+            font-weight: 500;
+        }
+        /* 响应式细节 */
+        @media (max-width: 620px) {
+            .hero h1 { font-size: 1.8rem; }
+            .hero { padding: 28px 18px; }
+            .grid-cards { gap: 18px; }
+            .card { padding: 22px 18px; }
+            .scenario-wrap { padding: 24px 16px; }
+            .faq-mini { padding: 22px 16px; }
+            .hero .sub { font-size: 1rem; }
+        }
+        hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #b6d6db, transparent);
+            margin: 16px 0 8px;
+        }
+        .footer-note {
+            text-align: center;
+            color: #35757f;
+            font-size: 0.85rem;
+            margin-top: 48px;
+            border-top: 1px solid #c7dbdf;
+            padding-top: 32px;
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrap">
+    <!-- hero -->
+    <div class="hero">
+        <h1>世界杯 · 持续关注</h1>
+        <div class="sub">再次访问 · 收藏 · 信息整理</div>
+        <p>这里不是比赛直播平台，而是围绕<a href="https://zhcn-portal-worldcup.com" style="color:#043d48;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#78b9c2;">世界杯</a>相关内容的导航与信息聚合页。无论你是想快速回顾过往赛程、了解球队动态，还是把常用页面收归一处，这个页面都致力于提供轻量的入口与要点概览。</p>
+        <div class="tagline">⚽ 整理向 · 非官方 · 仅供信息参考</div>
+    </div>
+
+    <!-- 亮点卡片 -->
+    <div class="grid-cards">
+        <div class="card">
+            <div class="card-icon">📌</div>
+            <h3>收藏可用</h3>
+            <p>可将本页加入浏览器书签或手机主屏幕，作为日常关注世界杯相关信息的起点。页面结构简洁，适合反复打开。</p>
+            <div class="link-card" style="margin-top:18px;">
+                <span>主页：</span><a href="https://zhcn-portal-worldcup.com">世界杯</a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-icon">🧭</div>
+            <h3>再次访问友好</h3>
+            <p>每次打开都可快速定位到常用模块。卡片式布局在手机和桌面端都能清晰阅读，适合碎片化浏览。</p>
+            <ul>
+                <li>关键章节一目了然</li>
+                <li>加载轻量，无复杂脚本</li>
+                <li>配色护眼，蓝绿基调</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-icon">📋</div>
+            <h3>使用建议</h3>
+            <p>将本页作为个性化收藏夹的补充：把需要频繁查阅的世界杯相关链接、日期或备忘集中记录于此。同时建议自行核实赛程等时效信息。</p>
+        </div>
+    </div>
+
+    <!-- 持续关注的场景 -->
+    <div class="scenario-wrap">
+        <h2>适合这些场景</h2>
+        <div class="scenario-grid">
+            <div class="scenario-item">
+                <strong>赛前快速查阅</strong>
+                想确认最近一轮的日期或对阵信息？打开收藏的页面即可，不用重新搜索。
+            </div>
+            <div class="scenario-item">
+                <strong>资讯回顾</strong>
+                比赛日之后回来翻看之前记录的球队数据和观赛笔记，保持关注节奏。
+            </div>
+            <div class="scenario-item">
+                <strong>多设备同步</strong>
+                在电脑上收藏，手机端同样可用。通过链接直达 <a href="https://zhcn-portal-worldcup.com" style="color:#043d48;text-decoration:underline;text-underline-offset:3px;">世界杯</a> 信息源。
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ摘要 可信但克制 -->
+    <div class="faq-mini">
+        <h2>常见疑问 · 摘要</h2>
+        <div class="faq-item">
+            <div class="faq-q">这里提供实时比分或直播吗？</div>
+            <div class="faq-a">不提供。本页为信息归纳与入口索引，不承载实时数据。建议通过官方渠道获取实时赛况。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">页面信息会更新吗？</div>
+            <div class="faq-a">会做不定期整理，但并非每日更新。关键赛程、球队概况等内容会随周期调整，请以权威来源为准。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">如何再次快速找到这里？</div>
+            <div class="faq-a">推荐将 <a href="https://zhcn-portal-worldcup.com" style="color:#043d48;text-decoration:underline;text-decoration-color:#78b9c2;">世界杯</a> 加入浏览器书签；移动端可使用“添加到主屏幕”。</div>
+        </div>
+    </div>
+
+    <!-- 可信但克制的访问说明 -->
+    <div class="notice">
+        <span>📎 访问说明</span><br>
+        本页面是用户自建的世界杯相关信息导航，与任何官方组织无直接关联。内容基于公开资料整理，力求准确但不保证绝对完整或实时。通过页面中的链接跳转至 <a href="https://zhcn-portal-worldcup.com" style="color:#043d48;font-weight:500;">世界杯</a> 相关页面时，请留意各站点的使用条款。建议收藏本页以便后续使用，同时保持对信息来源的独立判断。
+    </div>
+
+    <hr>
+    <div class="footer-note">
+        持续整理 · 非官方导航 · 供个人参考
+    </div>
+</div>
+</body>
+</html>
